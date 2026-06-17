@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .quiz-container { background-color: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        h1 { text-align: center; color: #333; }
+        #question { font-size: 1.2rem; margin-bottom: 1rem; }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        button { background-color: #007bff; color: #fff; border: none; padding: 0.75rem; border-radius: 4px; font-size: 1rem; cursor: pointer; transition: background-color 0.2s; }
+        button:hover { background-color: #0056b3; }
+        #result { text-align: center; font-size: 1.5rem; font-weight: bold; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Python Quiz</h1>
+        <div id="quiz-content">
+            <div id="question"></div>
+            <div class="options" id="options"></div>
+        </div>
+        <div id="result" style="display: none;"></div>
+    </div>
+    <script>
+        const quizData = [
+            { question: "What is the output of print(2**3)?", options: ["6", "8", "9", "5"], answer: "8" },
+            { question: "Which keyword is used to start a function definition in Python?", options: ["func", "define", "def", "function"], answer: "def" },
+            { question: "What is the output of print('Hello'[0])?", options: ["H", "e", "l", "o"], answer: "H" },
+            { question: "Which data type is ordered, mutable, and allows duplicate elements?", options: ["Set", "Tuple", "Dictionary", "List"], answer: "List" },
+            { question: "How do you create a variable with the floating number 2.8?", options: ["x = int(2.8)", "x = float(2.8)", "x = 2.8", "Both x = 2.8 and x = float(2.8)"], answer: "Both x = 2.8 and x = float(2.8)" },
+            { question: "What is the output of len([1, 2, 3])?", options: ["2", "3", "4", "1"], answer: "3" },
+            { question: "Which statement is used to stop a loop?", options: ["exit", "stop", "break", "continue"], answer: "break" },
+            { question: "How can you generate a random number in Python?", options: ["random.random()", "math.rand()", "randint()", "generate()"], answer: "random.random()" },
+            { question: "What is the correct way to add a comment in Python?", options: ["// comment", "/* comment */", "# comment", "<!-- comment -->"], answer: "# comment" },
+            { question: "Which operator is used for floor division?", options: ["/", "//", "%", "**"], answer: "//" }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const resultEl = document.getElementById('result');
+        const quizContentEl = document.getElementById('quiz-content');
+
+        function loadQuestion() {
+            const currentData = quizData[currentQuestionIndex];
+            questionEl.innerText = `Question ${currentQuestionIndex + 1}: ${currentData.question}`;
+            optionsEl.innerHTML = '';
+            currentData.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.innerText = option;
+                btn.onclick = () => selectAnswer(option);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedOption) {
+            const correctAnswer = quizData[currentQuestionIndex].answer;
+            if (selectedOption === correctAnswer) {
+                score++;
+            }
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizContentEl.style.display = 'none';
+            let percentage = (score / quizData.length) * 100;
+            let grade = percentage >= 80 ? 'A' : percentage >= 60 ? 'B' : 'C';
+            resultEl.innerText = `Result: ${score}/${quizData.length} (${percentage}%) - Grade: ${grade}`;
+            resultEl.style.display = 'block';
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
